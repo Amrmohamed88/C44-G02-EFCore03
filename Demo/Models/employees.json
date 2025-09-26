@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Demo.Models
+{
+    class employees
+  {
+    "Id": 1,
+    ": null,
+    "EmpName": "John Doe",
+    "Salary": 50000,
+    "Age": 30,
+    "Email": "John@hamil.com",
+    "Phone": "01123293888",
+    "Address": {
+      "City": "Cairo",
+      "Street": "5th Avenue",
+      "Building": "10B"
+    },
+    "DepartmentId": 3,
+    "
+  }
+
+  {
+    "Id": 2",
+    "EmpName": "ahmed",
+    "Salary": 50000,
+    "Age": 30,
+    "Email": "ahmed@hamil.com",
+    "Phone": "01123293888",
+    "Address": {
+      "City": "Cairo",
+      "Street": "5th Avenue",
+      "Building": "10B"
+    },
+    "DepartmentId": 2,
+    "
+  }
+
+  {
+    "Id": 3,
+    ": null,
+    "EmpName": "amr",
+    "Salary": 50000,
+    "Age": 30,
+    "Email": "amr@hamil.com",
+    "Phone": "01123293888",
+    "Address": {
+      "City": "Cairo",
+      "Street": "5th Avenue",
+      "Building": "10B"
+    },
+    "DepartmentId": 3,
+    "
+  }
+
+
+
+  }
+}

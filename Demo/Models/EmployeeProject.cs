@@ -10,7 +10,7 @@ namespace Demo.Models
 {
     internal class EmployeeProject
     {
-        //[Key]
+        [Key]
         //[ForeignKey(nameof(Employee))]
         public int EmployeeId { get; set; }
         //[InverseProperty(nameof(Employee.employeeProject))]

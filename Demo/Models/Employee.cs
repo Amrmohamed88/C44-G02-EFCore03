@@ -19,6 +19,7 @@ namespace Demo.Models
         public string? PhoneNumber { get; set; }
         public string UserName => Email.Split('@')[0];
         public Department? MangedDepartment { get; set; }
+        public int DepartmentId { get; set; }
         public Address address { get; set; } = null!;
         //[InverseProperty(nameof (EmployeeProject.employeee))]
         public EmployeeProject? employeeProject { get; set; }

@@ -21,7 +21,22 @@ namespace Demo.ModelConfiguration
                 D.Property(D => D.DeotName).HasColumnName("Departmentname").HasColumnType("varchar").HasMaxLength(50)
                 .IsRequired(false);
                 D.Property(D => D.Dateifceation).IsRequired(false).HasDefaultValueSql("GETDATE()");
-                D.Ignore(D => D.Serial);       
+                D.Ignore(D => D.Serial);
+
+
+            #region Using Migration Data Seeding
+            D.HasData(
+                    new Department() { DeptID = 1, DeotName = "IT", Dateifceation = new DateTime(2025, 11, 12), Serial = 1000 },
+                    new Department() { DeptID = 2, DeotName = "HR", Dateifceation = new DateTime(2025, 12, 12), Serial = 2000 },
+                    new Department() { DeptID = 3, DeotName = "Payroll", Dateifceation = new DateTime(2025, 12, 12), Serial = 2500 }
+                    ); 
+            #endregion
+
+
+
+
+
+
         }
     }
 }

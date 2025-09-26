@@ -22,6 +22,22 @@ namespace Demo.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Demo.Models.Course", b =>
+                {
+                    b.Property<int>("CourseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CourseId"));
+
+                    b.Property<string>("CName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("CourseId");
+
+                    b.ToTable("Courses");
+                });
+
             modelBuilder.Entity("Demo.Models.Department", b =>
                 {
                     b.Property<int>("DeptID")
@@ -40,15 +56,36 @@ namespace Demo.Migrations
                         .HasColumnType("varchar")
                         .HasColumnName("Departmentname");
 
-                    b.Property<int>("DeptMangerId")
+                    b.Property<int?>("DeptMangerId")
                         .HasColumnType("int");
 
                     b.HasKey("DeptID");
 
                     b.HasIndex("DeptMangerId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[DeptMangerId] IS NOT NULL");
 
                     b.ToTable("DepartmentId", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            DeptID = 1,
+                            Dateifceation = new DateTime(2025, 11, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DeotName = "IT"
+                        },
+                        new
+                        {
+                            DeptID = 2,
+                            Dateifceation = new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DeotName = "HR"
+                        },
+                        new
+                        {
+                            DeptID = 3,
+                            Dateifceation = new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DeotName = "Payroll"
+                        });
                 });
 
             modelBuilder.Entity("Demo.Models.Employee", b =>
@@ -88,13 +125,77 @@ namespace Demo.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Demo.Models.EmployeeProject", b =>
+                {
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.HasKey("EmployeeId");
+
+                    b.HasIndex("ProjectId");
+
+                    b.ToTable("EmployeeProject");
+                });
+
+            modelBuilder.Entity("Demo.Models.Project", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Pname")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Project");
+                });
+
+            modelBuilder.Entity("Demo.Models.Stud_Crs", b =>
+                {
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Grade")
+                        .HasColumnType("int");
+
+                    b.HasKey("StudentId", "CourseId");
+
+                    b.HasIndex("CourseId");
+
+                    b.ToTable("Stud_Crs");
+                });
+
+            modelBuilder.Entity("Demo.Models.Student", b =>
+                {
+                    b.Property<int>("StudentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudentId"));
+
+                    b.Property<string>("SName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("StudentId");
+
+                    b.ToTable("Students");
+                });
+
             modelBuilder.Entity("Demo.Models.Department", b =>
                 {
                     b.HasOne("Demo.Models.Employee", "Manager")
                         .WithOne("MangedDepartment")
                         .HasForeignKey("Demo.Models.Department", "DeptMangerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Manager");
                 });
@@ -130,9 +231,59 @@ namespace Demo.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Demo.Models.EmployeeProject", b =>
+                {
+                    b.HasOne("Demo.Models.Employee", "employeee")
+                        .WithOne("employeeProject")
+                        .HasForeignKey("Demo.Models.EmployeeProject", "EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Demo.Models.Project", "project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("employeee");
+
+                    b.Navigation("project");
+                });
+
+            modelBuilder.Entity("Demo.Models.Stud_Crs", b =>
+                {
+                    b.HasOne("Demo.Models.Course", "course")
+                        .WithMany("studs")
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Demo.Models.Student", "student")
+                        .WithMany("studs")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("course");
+
+                    b.Navigation("student");
+                });
+
+            modelBuilder.Entity("Demo.Models.Course", b =>
+                {
+                    b.Navigation("studs");
+                });
+
             modelBuilder.Entity("Demo.Models.Employee", b =>
                 {
                     b.Navigation("MangedDepartment");
+
+                    b.Navigation("employeeProject");
+                });
+
+            modelBuilder.Entity("Demo.Models.Student", b =>
+                {
+                    b.Navigation("studs");
                 });
 #pragma warning restore 612, 618
         }

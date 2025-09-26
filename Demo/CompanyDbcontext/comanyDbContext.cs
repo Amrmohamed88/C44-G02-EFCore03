@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Demo.CompanyDbcontext
 {
-    internal class comanyDbContext : DbContext
+    public class comanyDbContext : DbContext
     {
         public comanyDbContext() : base()
         {
@@ -52,10 +52,19 @@ namespace Demo.CompanyDbcontext
             // .HasForeignKey<Address>(A => A.EmpId);
 
             //modelBuilder.Entity<Employee>().OwnsOne(E => E.address);
+
+            modelBuilder.Entity<Stud_Crs>().HasKey(sc => new { sc.StudentId, sc.CourseId });
+
+
+
+
         }
 
 
-        DbSet<Employee> employees { get; set; }
-        DbSet<Department> departments { get; set; }
+         DbSet<Employee> employees { get; set; }
+        // DbSet<Department> departments { get; set; }
+
+         DbSet<Student> Students { get; set; }
+         DbSet<Course> Courses { get; set; }
     }
 }
